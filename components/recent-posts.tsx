@@ -1,8 +1,9 @@
 // components/recent-posts.tsx
 import Link from "next/link";
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 
 import { client } from "@/sanity/client";
+import { getValueHubPage } from "@/sanity/content";
 
 const RECENT_POSTS_QUERY = `*[_type == "post"] | order(_createdAt desc)[0...5]{
   _id,
@@ -22,12 +23,14 @@ export default async function RecentPosts() {
     options,
   );
 
+  const content = await getValueHubPage();
+
   return (
     <div className="w-full h-full py-8">
       <div className=" mb-6">
         <div className=" flex flex-row items-center gap-4 mb-6">
           <div className="w-fit h-fit text-center justify-center bg-custom-reddish-pink p-2">
-            <h2 className="text-white font-semibold"> Recent Posts</h2>
+            <h2 className="text-white font-semibold">{content.recentLabel}</h2>
           </div>
           <div className="border-b border-custom-reddish-pink min-w-fill px-8" />
         </div>

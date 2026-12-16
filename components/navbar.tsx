@@ -17,10 +17,10 @@ import { Avatar } from "@heroui/avatar";
 
 import ContactUsModal from "./contact-us-modal";
 
-import { siteConfig } from "@/config/site";
+import type { SiteSettings } from "@/sanity/content";
 import { ThemeSwitch } from "@/components/theme-switch";
 
-export const Navbar = () => {
+export const Navbar = ({ settings }: { settings: SiteSettings }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleClick = (
@@ -59,8 +59,8 @@ export const Navbar = () => {
             color="foreground"
             href="/"
           >
-            <Avatar className="p-2 bg-black" src="/Asset 8@4x.png" />
-            <p className="font-bold text-inherit">TransformIT</p>
+            <Avatar className="p-2 bg-black" src={settings.logoUrl ?? "/Asset 8@4x.png"} />
+            <p className="font-bold text-inherit">{settings.name}</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
@@ -70,8 +70,8 @@ export const Navbar = () => {
         className="hidden md:flex basis-1/2 justify-center"
         justify="center"
       >
-        {siteConfig.navItems.map((item) => (
-          <NavbarItem key={item.href}>
+        {settings.navItems.map((item) => (
+          <NavbarItem key={item.label}>
             <Link
               className={clsx(
                 linkStyles({ color: "foreground" }),
@@ -93,7 +93,7 @@ export const Navbar = () => {
           <ThemeSwitch />
         </NavbarItem>
         <NavbarItem>
-          <ContactUsModal />
+          <ContactUsModal settings={settings} />
         </NavbarItem>
       </NavbarContent>
 
@@ -107,8 +107,8 @@ export const Navbar = () => {
 
       {/* Mobile Menu */}
       <NavbarMenu>
-        {siteConfig.navMenuItems.map((item) => (
-          <NavbarMenuItem key={item.href}>
+        {settings.navItems.map((item) => (
+          <NavbarMenuItem key={item.label}>
             <Link
               className={clsx(
                 linkStyles({ color: "foreground" }),
@@ -122,7 +122,7 @@ export const Navbar = () => {
           </NavbarMenuItem>
         ))}
         <NavbarMenuItem>
-          <ContactUsModal />
+          <ContactUsModal settings={settings} />
         </NavbarMenuItem>
       </NavbarMenu>
     </HeroUINavbar>

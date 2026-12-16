@@ -4,20 +4,24 @@ import clsx from "clsx";
 
 import { Providers } from "./providers";
 
-import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/sanity/content";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/footer";
 
-export const metadata: Metadata = {
-  title: {
-    default: siteConfig.name,
-    template: `%s - ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  icons: {
-    icon: "/Asset 8@4x.png",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+
+  return {
+    title: {
+      default: settings.name,
+      template: `%s - ${settings.name}`,
+    },
+    description: settings.description,
+    icons: {
+      icon: settings.logoUrl ?? "/Asset 8@4x.png",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -26,22 +30,24 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSiteSettings();
+
   return (
     <html suppressHydrationWarning lang="en">
       <head />
       <body className={clsx("min-h-screen bg-background  antialiased")}>
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
           <div className="relative flex flex-col min-h-screen">
-            <Navbar />
+            <Navbar settings={settings} />
             <main className="min-w-screen space-y-0  flex flex-col">
               {children}
             </main>
-            <Footer />
+            <Footer settings={settings} />
           </div>
         </Providers>
       </body>

@@ -1,11 +1,12 @@
 // app/blog/page.tsx
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 import Link from "next/link";
 import imageUrlBuilder from "@sanity/image-url";
 
 import { client } from "@/sanity/client";
+import { getValueHubPage } from "@/sanity/content";
 
 const POSTS_QUERY = `*[_type == "post"] | order(_createdAt desc){
   _id,
@@ -31,12 +32,14 @@ const options = { next: { revalidate: 30 } };
 export default async function BlogPage() {
   const posts = await client.fetch<SanityDocument[]>(POSTS_QUERY, {}, options);
 
+  const content = await getValueHubPage();
+
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="mb-8 text-left">
-        <h1 className="text-4xl font-bold mb-4">Blog Posts</h1>
+        <h1 className="text-4xl font-bold mb-4">{content.allPostsHeading}</h1>
         <p className="text-gray-600">
-          Explore our latest articles and insights
+          {content.allPostsText}
         </p>
       </div>
 

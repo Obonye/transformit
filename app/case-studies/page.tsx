@@ -1,7 +1,8 @@
 import React from "react";
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 import { client } from "@/sanity/client";
 import CaseStudyCard from "@/components/case-study-card";
+import { getPortfolioPage } from "@/sanity/content";
 
 interface CaseStudy {
     _id: string;
@@ -48,24 +49,25 @@ export default async function CaseStudiesPage() {
         options,
     );
 
+    const content = await getPortfolioPage();
+
     return (
         <div className="min-h-screen pt-20">
             <div className="max-w-7xl mx-auto px-4 py-16">
                 <div className="text-center mb-16">
                     <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-custom-light-blue">
-                        Case Studies<span className="text-custom-reddish-pink">.</span>
+                        {content.caseStudiesHeading}<span className="text-custom-reddish-pink">.</span>
                     </h1>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                        Explore our portfolio of successful projects and see how we've helped businesses 
-                        achieve their goals through innovative solutions and strategic thinking.
+                        {content.caseStudiesPageText}
                     </p>
                 </div>
 
                 {(!caseStudies || caseStudies.length === 0) ? (
                     <div className="text-center py-16">
-                        <h2 className="text-2xl font-bold mb-4 text-gray-600">No Case Studies Available</h2>
+                        <h2 className="text-2xl font-bold mb-4 text-gray-600">{content.caseStudiesEmptyHeading}</h2>
                         <p className="text-lg text-gray-500">
-                            We're currently working on showcasing our latest projects. Check back soon!
+                            {content.caseStudiesEmptyText}
                         </p>
                     </div>
                 ) : (

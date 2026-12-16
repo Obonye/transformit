@@ -1,5 +1,5 @@
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 import { client } from "@/sanity/client";
 import { Image } from "@heroui/image";

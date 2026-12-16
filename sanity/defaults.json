@@ -1,0 +1,97 @@
+{
+  "siteSettings": {
+    "_id": "siteSettings",
+    "_type": "siteSettings",
+    "name": "TransformIT",
+    "description": "Expanding business margins and brand impact through tailored social media, compliance, and smart operational strategy.",
+    "navItems": [
+      {"_key": "services", "label": "Services", "href": "/#services"},
+      {"_key": "process", "label": "Process", "href": "/#process"},
+      {"_key": "about", "label": "About us", "href": "/#about"},
+      {"_key": "hub", "label": "Value Hub", "href": "/blog"},
+      {"_key": "portfolio", "label": "Portfolio", "href": "/brand-comms"}
+    ],
+    "bookingUrl": "https://cal.com/monkgogi-moshaga-9bp2as",
+    "instagram": "https://www.instagram.com/transformit.co.bw?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+    "linkedin": "https://www.linkedin.com/company/transformit-bw/?originalSubdomain=bw",
+    "facebook": "https://www.facebook.com/transformit.co/about/",
+    "phone": "+26778554000",
+    "email": "letstransform@transformit.co.bw",
+    "address": "Plot 26444, Gaborone 3163499",
+    "quickLinksHeading": "Quick Links",
+    "resourcesHeading": "Resources",
+    "contactHeading": "Contact Us",
+    "resourceLinks": [
+      {"_key": "portfolio", "label": "Portfolio", "href": "https://drive.google.com/file/d/1SSGVGR85aRrLBClqmkSByxGRj833NVD_/view?usp=sharing"},
+      {"_key": "profile", "label": "Company Profile", "href": "https://drive.google.com/file/d/1XFdnow9exkjI60FXzQv08HLh7ipgj0ev/view?usp=sharing"}
+    ],
+    "contactButton": "Contact Us",
+    "contactModalHeading": "Ready to transform your business?",
+    "contactModalText": "Schedule a free consultation with our experts and discover how we can help optimize your business technology.",
+    "contactModalLink": "Schedule a meeting"
+  },
+  "homePage": {
+    "_id": "homePage",
+    "_type": "homePage",
+    "heroHeading": "Empowering Your Business Through Innovative Solutions",
+    "heroText": "Transform your IT infrastructure with expert guidance. We specialize in process automation, digital tools, and technology optimization that drive real business growth.",
+    "heroPrimaryButton": "Schedule a Call",
+    "heroSecondaryButton": "Explore Services",
+    "valuesHeading": "The Right Solution For Your Business",
+    "values": [
+      {"_key": "target", "title": "Our Target", "description": "To expand and increase your presence through traditional and digital marketing."},
+      {"_key": "goal", "title": "Our Goal", "description": "To pursue the best possible option for our clients business development"},
+      {"_key": "success", "title": "Client Success", "description": "Proven track record of successful IT transformations"}
+    ],
+    "trustedByHeading": "Join Industry Leaders Who Trust Our Solutions",
+    "servicesHeading": "Discover Our Services In Detail",
+    "services": [
+      {"_key": "analytics", "title": "Data Analytics", "description": "Transform your data into actionable insights", "content": "Leverage advanced analytics and visualization tools to extract meaningful insights from your data. Our data analytics services help you make data-driven decisions, identify trends, and optimize your business processes through comprehensive data analysis and reporting."},
+      {"_key": "infrastructure", "title": "ICT Infrastructure", "description": "Build robust IT infrastructure solutions", "content": "Design and implement scalable IT infrastructure solutions that ensure business continuity and operational efficiency. From network architecture to cloud solutions, we provide comprehensive infrastructure services that grow with your business needs."},
+      {"_key": "marketing", "title": "Digital Marketing", "description": "Enhance your digital presence", "content": "Boost your online visibility with comprehensive digital marketing strategies, including SEO, social media, and content marketing. Our team creates tailored campaigns that drive engagement, increase brand awareness, and generate qualified leads."},
+      {"_key": "governance", "title": "Corporate Governance", "description": "Ensure regulatory compliance", "content": "Implement effective governance frameworks and ensure compliance with regulatory requirements while maintaining operational excellence. We help organizations establish robust governance structures and maintain transparency."},
+      {"_key": "skills", "title": "Soft Skills Training", "description": "Enhance team capabilities", "content": "Develop your team's interpersonal, communication, and leadership skills through comprehensive training programs. Our expert trainers deliver customized workshops that improve team dynamics and professional development."},
+      {"_key": "records", "title": "Records Management", "description": "Organize and secure your data", "content": "Implement efficient records management systems to organize, store, and secure your data, ensuring easy access and compliance with data protection regulations. Streamline your document workflows and enhance information governance."}
+    ],
+    "testimonialsHeading": "What Our Clients Say",
+    "testimonials": [
+      {"_key": "shieldvet", "name": "ShieldVet", "role": "General Manager", "quote": "We have always found that Transform IT provides just the right balance of professionalism, creativity and customer service to suit our needs. Having worked with them since 2018 across social media, print, and videography projects, they continue to deliver outstanding results. Our new endeavors are also under their passionate service delivery."},
+      {"_key": "timbercity", "name": "Timber City Botswana", "role": "Managing Director, Timber City Botswana", "quote": "Transform IT's attention to detail during the design process consistently surpasses our expectations. Their deep understanding of our brand and business environment, combined with excellent analytics and reporting, has been invaluable for our communication strategies since 2019."},
+      {"_key": "emotshelo", "name": "eMotshelo", "role": "Director, eMotshelo (Pty) Ltd", "quote": "Transform IT's expertise in Application Development Testing has been exceptional. Their attention to detail and understanding of user requirements, combined with excellent stakeholder management, has been crucial in delivering quality ICT applications. Their passion for ICT projects and value-driven approach sets them apart."}
+    ],
+    "aboutHeading": "About Us",
+    "aboutText": "Transform IT is a consulting and skills development firm focused on serving the comprehensive needs of businesses and individuals."
+  },
+  "portfolioPage": {
+    "_id": "portfolioPage",
+    "_type": "portfolioPage",
+    "introHeading": "Who We Are",
+    "introText": "Transform IT aims to align and dedicate expert personnel and tools to actualize our vision of being a regional leader in creation and dissemination of knowledge for advancing entrepreneurship and innovation.",
+    "introButton": "Let's Connect !",
+    "commsHeading": "Brand Communications",
+    "externalHeading": "External",
+    "externalText": "Our external Brand Communications and Marketing services embrace three major Brand Management disciplines:",
+    "externalHighlight": "social listening, social analytics and social engagement.",
+    "internalHeading": "Internal",
+    "internalText": "Our internal communications strategies are aimed at increasing productivity, improving innovation and shaping organizational culture to improve employee retention and brand ambassadorship",
+    "galleryHeading": "Gallery",
+    "galleryText": "Explore our creative brand communications work and campaigns",
+    "caseStudiesHeading": "Case Studies",
+    "caseStudiesText": "See how we've helped businesses achieve their goals.",
+    "caseStudiesButton": "View All Case Studies",
+    "caseStudiesPageText": "Explore our portfolio of successful projects and see how we've helped businesses achieve their goals through innovative solutions and strategic thinking.",
+    "caseStudiesEmptyHeading": "No Case Studies Available",
+    "caseStudiesEmptyText": "We're currently working on showcasing our latest projects. Check back soon!"
+  },
+  "valueHubPage": {
+    "_id": "valueHubPage",
+    "_type": "valueHubPage",
+    "heading": "Value Hub",
+    "featuredLabel": "Post of the day",
+    "postsLabel": "Posts",
+    "recentLabel": "Recent Posts",
+    "viewAllButton": "View All Posts",
+    "allPostsHeading": "Blog Posts",
+    "allPostsText": "Explore our latest articles and insights"
+  }
+}

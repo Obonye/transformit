@@ -2,55 +2,24 @@
 import React, { useState } from "react";
 import { Image } from "@heroui/image";
 import { ChevronDown } from "lucide-react";
+import type { HomePage } from "@/sanity/content";
 
-const Services2 = () => {
+// Used when no image has been uploaded in Sanity.
+const images: Record<string, string> = {
+  analytics: "/BA.png",
+  infrastructure: "/infra.png",
+  marketing: "/dm.png",
+  governance: "/gov.png",
+  skills: "/softk.png",
+  records: "/records managment.png",
+};
+
+const Services2 = ({ content }: { content: HomePage }) => {
   const [selectedService, setSelectedService] = useState(0);
   const [expandedItem, setExpandedItem] = useState(0);
 
-  const services = [
-    {
-      title: "Data Analytics",
-      description: "Transform your data into actionable insights",
-      image: "/BA.png",
-      content:
-        "Leverage advanced analytics and visualization tools to extract meaningful insights from your data. Our data analytics services help you make data-driven decisions, identify trends, and optimize your business processes through comprehensive data analysis and reporting.",
-    },
-    {
-      title: "ICT Infrastructure",
-      description: "Build robust IT infrastructure solutions",
-      image: "/infra.png",
-      content:
-        "Design and implement scalable IT infrastructure solutions that ensure business continuity and operational efficiency. From network architecture to cloud solutions, we provide comprehensive infrastructure services that grow with your business needs.",
-    },
-    {
-      title: "Digital Marketing",
-      description: "Enhance your digital presence",
-      image: "/dm.png",
-      content:
-        "Boost your online visibility with comprehensive digital marketing strategies, including SEO, social media, and content marketing. Our team creates tailored campaigns that drive engagement, increase brand awareness, and generate qualified leads.",
-    },
-    {
-      title: "Corporate Governance",
-      description: "Ensure regulatory compliance",
-      image: "/gov.png",
-      content:
-        "Implement effective governance frameworks and ensure compliance with regulatory requirements while maintaining operational excellence. We help organizations establish robust governance structures and maintain transparency.",
-    },
-    {
-      title: "Soft Skills Training",
-      description: "Enhance team capabilities",
-      image: "/softk.png",
-      content:
-        "Develop your team's interpersonal, communication, and leadership skills through comprehensive training programs. Our expert trainers deliver customized workshops that improve team dynamics and professional development.",
-    },
-    {
-      title: "Records Management",
-      description: "Organize and secure your data",
-      image: "/records managment.png",
-      content:
-        "Implement efficient records management systems to organize, store, and secure your data, ensuring easy access and compliance with data protection regulations. Streamline your document workflows and enhance information governance.",
-    },
-  ];
+  const { services } = content;
+  const selected = services[selectedService] ?? services[0];
 
   const handleAccordionClick = (index: number) => {
     setExpandedItem(expandedItem === index ? -1 : index);
@@ -60,8 +29,7 @@ const Services2 = () => {
   return (
     <section className="w-full py-16 px-8 " id="services2">
       <h2 className="text-4xl font-medium text-center mb-12 text-custom-light-blue">
-        Discover Our <span className="text-custom-light-blue">Services</span>{" "}
-        In Detail<span className="text-custom-reddish-pink">.</span>
+        {content.servicesHeading}<span className="text-custom-reddish-pink">.</span>
       </h2>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -69,9 +37,9 @@ const Services2 = () => {
         <div className="lg:col-span-6 w-full">
           <div className="relative">
             <Image
-              alt={services[selectedService].title}
+              alt={selected.title}
               className="w-[525px] h-[525px] object-cover rounded-lg shadow-lg transition-all duration-500 ease-in-out"
-              src={services[selectedService].image}
+              src={selected.imageUrl ?? images[selected._key]}
               radius="lg"
             />
           </div>
@@ -81,7 +49,7 @@ const Services2 = () => {
         <div className="lg:col-span-6 w-full">
           {services.map((service, index) => (
             <div
-              key={index}
+              key={service._key}
               className="overflow-hidden border-b border-gray-600 last:border-b-0"
             >
               <button

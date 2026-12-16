@@ -1,10 +1,11 @@
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 import Link from "next/link";
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 
 import { client } from "@/sanity/client";
+import { getValueHubPage } from "@/sanity/content";
 
 const POST_OF_DAY_QUERY = `*[_type == "post" && isFeatured==true] | order(_createdAt desc)[0]{
   _id,
@@ -41,11 +42,13 @@ export default async function PostOfTheDay() {
     ? urlFor(post.image)?.width(800).height(400).url()
     : null;
 
+  const content = await getValueHubPage();
+
   return (
     <div className="flex flex-col w-full justify-start gap-0 py-4 md:py-8">
       <div className="w-fit h-fit text-center justify-center bg-custom-dark-blue p-2 mb-4">
         <h2 className="text-custom-light-sky-blue font-semibold">
-          Post of the day
+          {content.featuredLabel}
         </h2>
       </div>
 

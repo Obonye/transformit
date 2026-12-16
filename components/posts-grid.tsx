@@ -2,10 +2,11 @@
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 import Link from "next/link";
-import { type SanityDocument } from "next-sanity";
+import { type SanityDocument } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 
 import { client } from "@/sanity/client";
+import { getValueHubPage } from "@/sanity/content";
 
 const POSTS_QUERY = `*[_type == "post"] | order(_createdAt desc)[0...4]{
   _id,
@@ -31,12 +32,14 @@ const urlFor = (source: SanityImageSource) =>
 export default async function PostsGrid() {
   const posts = await client.fetch<SanityDocument[]>(POSTS_QUERY, {}, options);
 
+  const content = await getValueHubPage();
+
   return (
     <div className="w-full">
       <div className=" mb-6">
         <div className=" flex flex-row items-center gap-4 mb-6">
           <div className="w-fit h-fit text-center justify-center bg-custom-reddish-pink p-2">
-            <h2 className="text-white font-semibold">Posts</h2>
+            <h2 className="text-white font-semibold">{content.postsLabel}</h2>
           </div>
           <div className="border-b border-custom-reddish-pink min-w-fit px-8" />
         </div>
@@ -96,7 +99,7 @@ export default async function PostsGrid() {
           className="inline-block px-6 py-2 border border-gray-200 hover:bg-gray-50 transition-colors text-base"
           href="/blog/posts"
         >
-          View All Posts
+          {content.viewAllButton}
         </Link>
       </div>
     </div>

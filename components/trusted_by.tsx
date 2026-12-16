@@ -91,14 +91,19 @@ const trustedCompanies: TrustedLogoProps[] = [
   },
 ];
 
-const TrustedBy: React.FC = () => {
+const TrustedBy = ({
+  heading,
+  logos,
+}: {
+  heading: string;
+  logos?: TrustedLogoProps[];
+}) => {
   return (
     <section className="py-24 px-4 bg-custom-dark-blue relative" >
       <div className="container mx-auto relative z-10">
-        <h2 className="text-4xl font-medium text-center text-custom-light-sky-blue mb-8 ">Join Industry Leaders Who Trust Our
-          Solutions<span className="text-custom-reddish-pink">.</span></h2>
+        <h2 className="text-4xl font-medium text-center text-custom-light-sky-blue mb-8 ">{heading}<span className="text-custom-reddish-pink">.</span></h2>
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
-          <LogoLoop logoHeight={55} logos={trustedCompanies} speed={75} />
+          <LogoLoop logoHeight={55} logos={logos?.length ? logos : trustedCompanies} speed={75} />
         </div>
 
       </div>

@@ -11,21 +11,9 @@ import {
   FileText,
 } from "lucide-react";
 
-import { siteConfig } from "@/config/site";
+import type { SiteSettings } from "@/sanity/content";
 
-interface ContactInfo {
-  phone: string;
-  email: string;
-  address: string;
-}
-
-const Footer: React.FC = () => {
-  const contactInfo: ContactInfo = {
-    phone: "+26778554000",
-    email: "letstransform@transformit.co.bw",
-    address: "Plot 26444, Gaborone 3163499",
-  };
-
+const Footer = ({ settings }: { settings: SiteSettings }) => {
   const scrollToTop = (): void => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -36,36 +24,36 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="font-bold">{siteConfig.name}</h3>
-            <p>{siteConfig.description}</p>
+            <h3 className="font-bold">{settings.name}</h3>
+            <p>{settings.description}</p>
             <div className="flex space-x-4">
-              {siteConfig.links.facebook && (
+              {settings.facebook && (
                 <a
                   aria-label="Facebook"
                   className="hover:text-custom-dark-blue"
-                  href={siteConfig.links.facebook}
+                  href={settings.facebook}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
                   <Facebook className="w-5 h-5" />
                 </a>
               )}
-              {siteConfig.links.linkedin && (
+              {settings.linkedin && (
                 <a
                   aria-label="LinkedIn"
                   className="hover:text-custom-dark-blue"
-                  href={siteConfig.links.linkedin}
+                  href={settings.linkedin}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
                   <Linkedin className="w-5 h-5" />
                 </a>
               )}
-              {siteConfig.links.instagram && (
+              {settings.instagram && (
                 <a
                   aria-label="Instagram"
                   className="hover:text-custom-dark-blue"
-                  href={siteConfig.links.instagram}
+                  href={settings.instagram}
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -77,9 +65,9 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-semibold">Quick Links</h4>
+            <h4 className="font-semibold">{settings.quickLinksHeading}</h4>
             <ul className="space-y-2">
-              {siteConfig.navItems.map((item, index) => (
+              {settings.navItems.map((item, index) => (
                 <li key={index}>
                   <a className="hover:text-custom-dark-blue" href={item.href}>
                     {item.label}
@@ -91,48 +79,39 @@ const Footer: React.FC = () => {
 
           {/* Resources */}
           <div className="space-y-4">
-            <h4 className="font-semibold">Resources</h4>
+            <h4 className="font-semibold">{settings.resourcesHeading}</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  className="hover:text-custom-dark-blue flex items-center space-x-2"
-                  href="https://drive.google.com/file/d/1SSGVGR85aRrLBClqmkSByxGRj833NVD_/view?usp=sharing"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Portfolio</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:text-custom-dark-blue flex items-center space-x-2"
-                  href="https://drive.google.com/file/d/1XFdnow9exkjI60FXzQv08HLh7ipgj0ev/view?usp=sharing"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Company Profile</span>
-                </a>
-              </li>
+              {settings.resourceLinks.map((item) => (
+                <li key={item.label}>
+                  <a
+                    className="hover:text-custom-dark-blue flex items-center space-x-2"
+                    href={item.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact Info */}
           <div className="space-y-4">
-            <h4 className="font-semibold">Contact Us</h4>
+            <h4 className="font-semibold">{settings.contactHeading}</h4>
             <div className="space-y-2">
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4" />
-                <span>{contactInfo.phone}</span>
+                <span>{settings.phone}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4" />
-                <span>{contactInfo.email}</span>
+                <span>{settings.email}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <MapPin className="w-4 h-4" />
-                <span>{contactInfo.address}</span>
+                <span>{settings.address}</span>
               </div>
             </div>
           </div>
@@ -143,7 +122,7 @@ const Footer: React.FC = () => {
       <div className="border-t">
         <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
+            &copy; {new Date().getFullYear()} {settings.name}. All rights
             reserved.
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
