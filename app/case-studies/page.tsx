@@ -40,7 +40,7 @@ const CASE_STUDIES_QUERY = `*[_type == "caseStudy"] | order(publishedAt desc) {
   isFeatured
 }`;
 
-const options = { next: { revalidate: 30 } };
+const options = { next: { revalidate: 3600 } };
 
 export default async function CaseStudiesPage() {
     const caseStudies = await client.fetch<SanityDocument[]>(

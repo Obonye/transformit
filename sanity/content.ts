@@ -59,7 +59,7 @@ async function getDocument<T extends object>(
   const doc = await client.fetch<Record<string, unknown> | null>(
     `*[_id == $id][0]${projection}`,
     { id },
-    { next: { revalidate: 30 } },
+    { next: { revalidate: 3600 } },
   );
   const filled = Object.entries(doc ?? {}).filter(
     ([, value]) =>

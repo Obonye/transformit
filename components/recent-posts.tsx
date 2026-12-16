@@ -14,7 +14,7 @@ const RECENT_POSTS_QUERY = `*[_type == "post"] | order(_createdAt desc)[0...5]{
 
 }`;
 
-const options = { next: { revalidate: 30 } };
+const options = { next: { revalidate: 3600 } };
 
 export default async function RecentPosts() {
   const posts = await client.fetch<SanityDocument[]>(

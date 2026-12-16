@@ -43,7 +43,7 @@ const GALLERY_QUERY = `*[_type == "gallery" $tagFilter] | order(_createdAt desc)
   description
 }`;
 
-const options = { next: { revalidate: 30 } };
+const options = { next: { revalidate: 3600 } };
 
 export default async function Gallery({
   title = "Gallery",

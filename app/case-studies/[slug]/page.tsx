@@ -31,7 +31,7 @@ const CASE_STUDY_QUERY = `*[_type == "caseStudy" && slug.current == $slug][0]{
   }
 }`;
 
-const options = { next: { revalidate: 30 } };
+const options = { next: { revalidate: 3600 } };
 
 const { projectId, dataset } = client.config();
 const urlFor = (source: SanityImageSource) =>

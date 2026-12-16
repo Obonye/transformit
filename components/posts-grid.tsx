@@ -21,7 +21,7 @@ const POSTS_QUERY = `*[_type == "post"] | order(_createdAt desc)[0...4]{
   }
 }`;
 
-const options = { next: { revalidate: 30 } };
+const options = { next: { revalidate: 3600 } };
 
 const { projectId, dataset } = client.config();
 const urlFor = (source: SanityImageSource) =>
